@@ -1,0 +1,54 @@
+{
+  "tool": "import-graph",
+  "version": "1.0.0",
+  "summary": "Parsed 3 files, 1 external modules and 1 cycles.",
+  "metrics": {
+    "files": 3,
+    "edges": 2,
+    "external": 1,
+    "findings": 2,
+    "bytes": 136,
+    "lines": 7,
+    "checksum": "c3354539",
+    "score": 73,
+    "grade": "C",
+    "high": 1,
+    "warn": 0,
+    "info": 1
+  },
+  "score": 73,
+  "grade": "C",
+  "counts": {
+    "high": 1,
+    "warn": 0,
+    "info": 1
+  },
+  "items": [
+    {
+      "id": "CYCLE",
+      "level": "high",
+      "where": "src/a.js → src/b.js → src/a.js",
+      "message": "Dependency cycle detected"
+    },
+    {
+      "id": "ORPHAN",
+      "level": "info",
+      "where": "src/c.js",
+      "message": "No module in this snippet imports this file"
+    }
+  ],
+  "rules": [
+    {
+      "id": "CYCLE",
+      "level": "high",
+      "message": "Dependency cycle detected",
+      "fix": "Review src/a.js → src/b.js → src/a.js and align it with the documented CYCLE rule."
+    },
+    {
+      "id": "ORPHAN",
+      "level": "info",
+      "message": "No module in this snippet imports this file",
+      "fix": "Review src/c.js and align it with the documented ORPHAN rule."
+    }
+  ]
+}
